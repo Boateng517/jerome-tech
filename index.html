@@ -1,11 +1,319 @@
 <!DOCTYPE html>
-<html>
-  <head>
-       <title >jerome tech</title>
-  </head>
-  <body>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerome Tech PRO</title>
 
-    <h1>bienvenue kuri jerome tech</h1>
-    <p>uru ni uruba rwanje rwa mbere.</p>
-  </body>
+<style>
+body{margin:0;font-family:Arial;background:#8ec708}
+
+/* HEADER */
+header{
+  background:#0003a8ee;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* LOGIN */
+#loginBox{
+  width:300px;
+  margin:auto;
+  margin-top:120px;
+  background:#111;
+  padding:20px;
+  text-align:center;
+  border-radius:10px;
+  color:#fff;
+}
+
+input, textarea{
+  width:90%;
+  padding:10px;
+  margin:8px;
+}
+
+button{
+  width:95%;
+  padding:10px;
+  background:#1a54c0f6;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+/* APP */
+#app{display:none}
+
+/* NAV */
+nav{
+  background:#0003a8ee;
+  padding:10px;
+  text-align:center;
+}
+nav button{margin:5px}
+
+/* SECTIONS */
+section{display:none;padding:20px}
+.active{display:block}
+
+/* CARD */
+.card{
+  background:#fff;
+  padding:15px;
+  margin:10px;
+  border-radius:10px;
+}
+
+/* IMAGE */
+img{max-width:100%}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>🚀 Jerome Tech PRO</header>
+
+<!-- LOGIN -->
+<div id="loginBox">
+<h2>Login</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('dashboard')">Dashboard</button>
+  <button onclick="show('services')">Services</button>
+  <button onclick="show('portfolio')">Portfolio</button>
+  <button onclick="show('contact')">Contact</button>
+  <button onclick="show('payment')">Payment</button>
+  <button onclick="show('settings')">Settings</button>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2>Welcome to Jerome Tech 🚀</h2>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h2>📊 Dashboard</h2>
+  <div class="card">Services: <span id="sCount">0</span></div>
+  <div class="card">Projects: <span id="pCount">0</span></div>
+  <div class="card">Messages: <span id="mCount">0</span></div>
+  <div class="card">Payments: <span id="payCount">0</span></div>
+  <div class="card">Total Money: <span id="totalMoney">0</span> FBU</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>💼 Our Services</h2>
+  <input id="serviceName" placeholder="Service Name">
+  <input id="servicePrice" placeholder="Price">
+  <textarea id="serviceDesc" placeholder="Description"></textarea>
+  <button onclick="addService()">Add Service</button>
+  <div id="serviceList"></div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2>🎨 Portfolio</h2>
+  <input id="projectTitle" placeholder="Project Title">
+  <input id="projectImage" placeholder="Image URL">
+  <textarea id="projectDesc" placeholder="Description"></textarea>
+  <button onclick="addProject()">Add Project</button>
+  <div id="projectList"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <textarea id="msgInput" placeholder="Write message"></textarea>
+  <button onclick="addMessage()">Send</button>
+  <div id="msgList"></div>
+
+  <h3>📍 Our Location</h3>
+  <iframe
+    src="https://www.google.com/maps?q=Bujumbura&output=embed"
+    width="100%" height="300"
+    style="border:0;border-radius:10px;">
+  </iframe>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <h2>💳 Payment</h2>
+
+  <div class="card">
+    <h3>📱 Lumicash</h3>
+    <p>Number: <b>64524302</b></p>
+    <p>Name: Jerome Tech</p>
+  </div>
+
+  <div class="card">
+    <h3>📱 Ecocash</h3>
+    <p>Number: <b>64524302</b></p>
+    <p>Name: Jerome Tech</p>
+  </div>
+
+  <h3>🧾 Confirm Payment</h3>
+  <input id="payerName" placeholder="Your Name">
+  <input id="payerAmount" placeholder="Amount">
+  <input id="payerNumber" placeholder="Phone Number">
+  <button onclick="confirmPayment()">Confirm Payment</button>
+  <div id="paymentList"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <h2>⚙️ Settings</h2>
+  <p>Future: change site info</p>
+</section>
+
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/25764524302" target="_blank">💬</a>
+
+<script>
+
+/* LOGIN */
+const USER="admin";
+const PASS="1234";
+
+function login(){
+  if(username.value===USER && password.value===PASS){
+    loginBox.style.display="none";
+    app.style.display="block";
+    loadAll();
+  }else{
+    msg.innerText="Wrong login";
+  }
+}
+
+function logout(){location.reload()}
+
+/* NAV */
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* SERVICES */
+function addService(){
+  let data=JSON.parse(localStorage.getItem("services")||"[]");
+  data.push({
+    name:serviceName.value,
+    price:servicePrice.value,
+    desc:serviceDesc.value
+  });
+  localStorage.setItem("services",JSON.stringify(data));
+  loadServices();
+}
+
+function loadServices(){
+  let data=JSON.parse(localStorage.getItem("services")||"[]");
+  serviceList.innerHTML=data.map(s=>
+    `<div class='card'><h3>${s.name}</h3><p>${s.desc}</p><b>💰 ${s.price}</b></div>`
+  ).join("");
+  sCount.innerText=data.length;
+}
+
+/* PROJECTS */
+function addProject(){
+  let data=JSON.parse(localStorage.getItem("projects")||"[]");
+  data.push({
+    title:projectTitle.value,
+    image:projectImage.value,
+    desc:projectDesc.value
+  });
+  localStorage.setItem("projects",JSON.stringify(data));
+  loadProjects();
+}
+
+function loadProjects(){
+  let data=JSON.parse(localStorage.getItem("projects")||"[]");
+  projectList.innerHTML=data.map(p=>
+    `<div class='card'><h3>${p.title}</h3><img src="${p.image}"><p>${p.desc}</p></div>`
+  ).join("");
+  pCount.innerText=data.length;
+}
+
+/* MESSAGES */
+function addMessage(){
+  let data=JSON.parse(localStorage.getItem("messages")||"[]");
+  data.push(msgInput.value);
+  localStorage.setItem("messages",JSON.stringify(data));
+  loadMessages();
+}
+
+function loadMessages(){
+  let data=JSON.parse(localStorage.getItem("messages")||"[]");
+  msgList.innerHTML=data.map(x=>"<div class='card'>"+x+"</div>").join("");
+  mCount.innerText=data.length;
+}
+
+/* PAYMENTS */
+function confirmPayment(){
+  let data=JSON.parse(localStorage.getItem("payments")||"[]");
+  data.push({
+    name:payerName.value,
+    amount:payerAmount.value,
+    number:payerNumber.value
+  });
+  localStorage.setItem("payments",JSON.stringify(data));
+  loadPayments();
+}
+
+function loadPayments(){
+  let data=JSON.parse(localStorage.getItem("payments")||"[]");
+  paymentList.innerHTML=data.map(p=>
+    `<div class='card'>💰 ${p.name} paid ${p.amount} (${p.number})</div>`
+  ).join("");
+
+  payCount.innerText=data.length;
+
+  let total=0;
+  data.forEach(p=> total+=parseInt(p.amount||0));
+  totalMoney.innerText=total;
+}
+
+/* LOAD ALL */
+function loadAll(){
+  loadServices();
+  loadProjects();
+  loadMessages();
+  loadPayments();
+}
+
+</script>
+
+</body>
 </html>
